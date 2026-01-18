@@ -1,0 +1,29 @@
+[Unit]
+Description=Nexus Proxy Server
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/nexus-proxy
+ExecStart=/opt/nexus-proxy/target/release/nexus-proxy
+
+# Environment variables
+Environment="DATABASE_URL=postgres://nexus_proxy:YOUR_DB_PASSWORD@localhost:5432/nexus_proxy"
+Environment="RUST_LOG=nexus_proxy=info,rocket=warn"
+Environment="CONFIG_PATH=/opt/nexus-proxy/config.json"
+
+# Resource limits - CRITICAL for high concurrency!
+LimitNOFILE=1000000
+
+# Restart policy
+Restart=always
+RestartSec=5
+
+# Logging
+StandardOutput=append:/var/log/nexus-proxy/nexus-proxy.log
+StandardError=append:/var/log/nexus-proxy/nexus-proxy.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+# Rename this file to .gitignore
+
+# Build artifacts
+/target/
+
+# Environment and config files with secrets
+.env
+config.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+os_signals_*/
+bottleneck_*/
+metrics_*/

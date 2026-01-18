@@ -1,0 +1,14 @@
+{
+  "id": "SCALE",
+  "name": "Scale Plan",
+  "port": 2000,
+  "upstream_proxies": [
+    {
+      "countries": ["US", "CA", "GB", "DE", "FR"],
+      "upstream_addr": "your-upstream-proxy.example.com:12321",
+      "username": "YOUR_UPSTREAM_USERNAME",
+      "password": "YOUR_UPSTREAM_PASSWORD",
+      "probability": 1.0
+    }
+  ]
+}
